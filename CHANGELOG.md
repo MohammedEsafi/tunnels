@@ -6,6 +6,8 @@ date. Versions follow [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-17
+
 ### Changed
 - The menu opens from the left edge of its menu bar icon, as the system's
   menus do, instead of centred under it.
