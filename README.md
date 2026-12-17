@@ -24,16 +24,16 @@ dropped connections.
 
 ## Install
 
-1. Install with [Homebrew](https://brew.sh), on macOS 14 or newer, and open
-   it:
+1. Install it, on macOS 14 or newer, with [Homebrew](https://brew.sh):
 
    ```bash
    brew install --cask mohammedesafi/tap/tunnels && open -a Tunnels
    ```
 
-   Turn on "Open at login" in its Settings if you want it there after a
-   restart. `brew upgrade --cask tunnels` updates it.
-2. Or without Homebrew: download `Tunnels.app` from the
+   `brew upgrade --cask tunnels` updates it; that quits the running app and
+   closes its forwards, so open it again afterwards.
+
+   Without Homebrew, download `Tunnels.app` from the
    [Releases](https://github.com/MohammedEsafi/tunnels/releases) page and
    move it to `/Applications`. The build is signed ad hoc, so Finder refuses
    a double-click until the quarantine flag is cleared; open it the first
@@ -42,6 +42,8 @@ dropped connections.
    ```bash
    xattr -dr com.apple.quarantine /Applications/Tunnels.app && open -a Tunnels
    ```
+2. Turn on "Open at login" in its Settings if you want it there after a
+   restart.
 3. Make sure `ssh <alias>` works in a terminal without a prompt: the alias is
    in `~/.ssh/config` and the key is loaded, for example with
    `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`.

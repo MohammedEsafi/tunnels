@@ -34,10 +34,19 @@ page; not a release).
    section is missing, so step 2 is not optional.
 5. The workflow's last step tells the Homebrew tap
    (`MohammedEsafi/homebrew-tap`), whose own workflow sets the cask's version
-   and checksum from the new release. The step needs the
-   `HOMEBREW_TAP_TOKEN` secret and is skipped without it; the tap also looks
-   for a new release once a day, so the cask catches up either way. Nothing
-   to do by hand.
+   and checksum from the new release. Nothing to do by hand, but know
+   its limits:
+   - The step needs the `HOMEBREW_TAP_TOKEN` secret: a fine-grained token
+     for `MohammedEsafi/homebrew-tap` only, with Contents and Actions set to
+     read and write. Without it the step is skipped, and a failure in it
+     only warns, because the release is already out.
+   - The tap also looks for a new release once a day, so without the token
+     the cask still catches up, unless GitHub has paused the tap's workflow
+     after 60 days without activity there. With the token the step
+     re-enables it first; without it, run "Update casks" from the tap's
+     Actions tab after a release that follows a long gap.
+   - A release that is deleted and tagged again under the same version is
+     picked up too: the tap compares the checksum, not only the version.
 6. Check the Releases page. The bundle's version string is the tag without
    the `v`, from `git describe` in `scripts/bundle.sh`.
 

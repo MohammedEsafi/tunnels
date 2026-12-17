@@ -10,9 +10,6 @@ permissions:
 jobs:
   release:
     runs-on: macos-26
-    env:
-      # Optional: without it the tap finds the release itself within a day.
-      TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,7 +47,18 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" "Tunnels-${GITHUB_REF_NAME}.zip" --title "Tunnels $GITHUB_REF_NAME" --notes-file notes.md
 
       - name: Tell the Homebrew tap
-        if: env.TAP_TOKEN != ''
+        # The release is already out, so nothing here may fail the run.
         env:
-          GH_TOKEN: ${{ env.TAP_TOKEN }}
-        run: gh api --method POST repos/MohammedEsafi/homebrew-tap/dispatches -f event_type=tunnels-release
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "No HOMEBREW_TAP_TOKEN: the tap's daily run will pick the release up."
+            exit 0
+          fi
+          tap=repos/MohammedEsafi/homebrew-tap
+          # GitHub pauses the workflows of a repository that has been quiet
+          # for 60 days, and a paused workflow ignores the dispatch too.
+          gh api --method PUT "$tap/actions/workflows/update.yml/enable" --silent ||
+            echo "::warning::could not enable the tap's workflow"
+          gh api --method POST "$tap/dispatches" -f event_type=tunnels-release ||
+            echo "::warning::Homebrew tap not notified; bump the cask from its Actions tab"
