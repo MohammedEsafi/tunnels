@@ -30,7 +30,6 @@ public enum ExternalScanner {
         return found
     }
 
-    /// Pull every -L spec and the target alias out of one ssh command line.
     static func forwards(inCommand command: String, pid: Int32) -> [ExternalForward] {
         let tokens = tokenize(command)
         guard let first = tokens.first else { return [] }

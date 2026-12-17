@@ -1,8 +1,6 @@
 import SwiftUI
 import TunnelsCore
 
-/// host:port entry with suggestions from favourites and SSH config hosts,
-/// drawn as a vibrant rounded field like the search fields in system menus.
 struct QuickOpenField: View {
     @Environment(AppModel.self) private var model
     /// -1 = nothing highlighted; the empty-field list is a menu, not a selection.

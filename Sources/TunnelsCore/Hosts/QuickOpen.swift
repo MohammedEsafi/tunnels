@@ -16,7 +16,6 @@ public enum Suggestion: Equatable, Hashable, Identifiable {
     }
 }
 
-/// Parsing for the quick-open field and ranking of suggestions.
 public enum QuickOpen {
     /// Accepted forms:
     ///   host:port

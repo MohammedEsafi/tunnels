@@ -1,7 +1,6 @@
 import SwiftUI
 import TunnelsCore
 
-/// "‹ Title" header for a sub-page, like Control Center's Sound or Focus pages.
 struct PageHeader: View {
     @Environment(AppModel.self) private var model
     let title: String
@@ -29,7 +28,6 @@ struct PageHeader: View {
     }
 }
 
-/// A row that navigates to a sub-page, with an optional detail and chevron.
 struct LinkRow: View {
     let title: String
     var detail: String?
@@ -156,7 +154,6 @@ private struct Hint: View {
     }
 }
 
-/// Machines by name; click one to see its ssh lines. Nothing else.
 struct LogsPage: View {
     @Environment(AppModel.self) private var model
     @State private var selected: String?

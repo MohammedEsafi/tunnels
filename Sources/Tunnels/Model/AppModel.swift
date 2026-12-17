@@ -46,7 +46,6 @@ final class AppModel {
         }
     }
 
-    /// Settings live on pages inside the menu, like Control Center sub-pages.
     enum MenuPage { case main, settings, logs }
     var menuPage: MenuPage = .main
     /// How tall the scrolling list may grow: set from the screen the panel
@@ -67,7 +66,6 @@ final class AppModel {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
     }
 
-    /// The host:port field is hidden behind the + button until asked for.
     var quickOpenVisible = false
     /// The field's text lives here so the empty state can prefill "host:".
     var quickOpenText = ""

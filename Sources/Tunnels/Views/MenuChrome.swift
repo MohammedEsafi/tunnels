@@ -11,7 +11,6 @@ struct MenuSeparator: View {
     }
 }
 
-/// A plain text row, like "Wi-Fi Settings…" at the bottom of the Wi-Fi menu.
 struct MenuRow: View {
     let title: String
     var enabled = true
@@ -42,7 +41,6 @@ struct MenuRow: View {
     }
 }
 
-/// The translucent rounded highlight Control Center uses on hover.
 struct RowHighlight: View {
     let on: Bool
     var body: some View {
@@ -51,7 +49,6 @@ struct RowHighlight: View {
     }
 }
 
-/// The circled symbol at the start of Control Center rows.
 struct RowIcon: View {
     let symbol: String
     var tint: Color?

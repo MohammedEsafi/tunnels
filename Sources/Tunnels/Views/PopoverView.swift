@@ -1,9 +1,6 @@
 import SwiftUI
 import TunnelsCore
 
-/// The menu: bold machine rows with a switch, quiet forward rows with a
-/// circled icon, a right-aligned port column and a switch. The host:port
-/// field lives behind the + button.
 struct PopoverView: View {
     @Environment(AppModel.self) private var model
     @State private var listHeight: CGFloat = 0

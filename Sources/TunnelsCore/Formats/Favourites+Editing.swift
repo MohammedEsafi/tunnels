@@ -20,7 +20,6 @@ extension Favourites {
         return lines.joined(separator: "\n") + "\n"
     }
 
-    /// Append a favourite to the file, creating it (with the template) if needed.
     public static func add(_ favourite: Favourite, to url: URL = defaultURL) throws {
         try appendBlock(serialize(favourite), to: url)
     }
@@ -32,8 +31,6 @@ extension Favourites {
         try editBlock("favourite", in: url, matching: { $0.isFavourite(spec) }) { _ in nil }
     }
 
-    /// Change the name of the [[favourite]] block matching host and port,
-    /// touching no other line.
     @discardableResult
     public static func rename(_ spec: ForwardSpec, to name: String, in url: URL = defaultURL) throws -> Bool {
         try editBlock("favourite", in: url, matching: { $0.isFavourite(spec) }) { lines in
@@ -48,7 +45,6 @@ extension Favourites {
         }
     }
 
-    /// Change the local port of the [[favourite]] block matching host and port.
     /// `movedByApp` records whether the app chose the new number.
     @discardableResult
     public static func changeLocalPort(_ spec: ForwardSpec, to newPort: Int, movedByApp: Bool = false, in url: URL = defaultURL) throws
@@ -67,7 +63,6 @@ extension Favourites {
             guard let portLine = lines.firstIndex(where: { key(of: $0) == "port" }) else { return lines }
             var lines = lines
             lines[portLine] = "port = \(local)"
-            // The remote is spelled out only when it differs from the local port.
             if let remoteLine = lines.firstIndex(where: { key(of: $0) == "remote_port" }) {
                 if remote == local { lines.remove(at: remoteLine) } else { lines[remoteLine] = "remote_port = \(remote)" }
             } else if remote != local {

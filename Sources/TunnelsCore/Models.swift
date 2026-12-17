@@ -1,6 +1,5 @@
 import Foundation
 
-/// Connection state of the per-machine master connection.
 public enum MachineState: Hashable, Sendable {
     case disconnected
     case connecting

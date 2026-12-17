@@ -64,7 +64,6 @@ public enum SSHErrorText {
             return "Connection is gone"
         }
         if text.isEmpty { return "ssh failed" }
-        // Last non-empty line, without the "ssh: " prefix.
         let last = text.split(separator: "\n").last.map(String.init) ?? text
         let cleaned = last.replacingOccurrences(of: "ssh: ", with: "")
         return cleaned.isEmpty ? "ssh failed" : cleaned

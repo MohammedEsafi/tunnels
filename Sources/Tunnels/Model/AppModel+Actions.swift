@@ -2,7 +2,6 @@ import AppKit
 import ServiceManagement
 import TunnelsCore
 
-/// One-shot actions from the menu: clipboard, browser, files, login item.
 extension AppModel {
     func openInBrowser(_ spec: ForwardSpec) {
         if let url = URL(string: "http://localhost:\(spec.localPort)/") { NSWorkspace.shared.open(url) }
@@ -13,7 +12,6 @@ extension AppModel {
         menuPage = .logs
     }
 
-    /// The plain ssh equivalent of this machine's forwards, for pasting elsewhere.
     func copySSHCommand(_ alias: String) {
         let on = controller.forwards(on: alias).filter(\.desiredOn)
         var parts = ["ssh", "-N"]
@@ -24,14 +22,12 @@ extension AppModel {
         pasteboard.setString(parts.joined(separator: " "), forType: .string)
     }
 
-    /// "localhost:<port>" to the clipboard, the usual next step after opening.
     func copyAddress(of spec: ForwardSpec) {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.setString("localhost:\(spec.localPort)", forType: .string)
     }
 
-    /// Open ~/.ssh/config in the default editor, creating it if needed.
     func openSSHConfig() {
         let path = sshConfigPath
         if !FileManager.default.fileExists(atPath: path) {

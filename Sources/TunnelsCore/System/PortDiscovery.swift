@@ -1,6 +1,5 @@
 import Foundation
 
-/// Finds TCP listeners on a machine, for all-ports mode.
 public enum PortDiscovery {
     /// `ss` on modern Linux, the kernel's own /proc/net/tcp tables when it is
     /// not installed (containers), and `netstat -an` everywhere else, macOS

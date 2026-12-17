@@ -4,7 +4,6 @@ import Foundation
 /// whose plain local number is taken moves to the machine's offset and stays
 /// there; the others keep their own numbers.
 extension ForwardController {
-    /// Watch a machine and forward every listener it has, except `excluded`.
     /// `moved` are the ports already on the offset from an earlier run.
     public func enableAutoHost(_ alias: String, excluded: Set<Int> = [], offset: Int? = nil, moved: Set<Int> = []) {
         autoExcluded[alias] = excluded
@@ -154,8 +153,6 @@ extension ForwardController {
         return true
     }
 
-    /// The machine's offset, assigned when its first port moves: +10000 for
-    /// the first machine that needs one, +20000 for the next, and so on.
     func ensureOffset(_ alias: String) -> Int {
         if let existing = offsets[alias] { return existing }
         let offset = nextOffset()
@@ -172,14 +169,11 @@ extension ForwardController {
         await open(moved)
     }
 
-    /// Forget a machine's offset and moved ports; its next scan tries plain
-    /// numbers again.
     public func forgetMoves(_ alias: String) {
         offsets[alias] = nil
         movedPorts[alias] = nil
     }
 
-    /// Something of ours already listens there, so do not even try the plain number.
     /// Taken by one of our own forwards, or by any other program on this Mac.
     func isLocalPortTaken(_ port: Int) -> Bool {
         forwards.contains { $0.spec.localPort == port && ($0.state == .active || $0.state == .noService) } || localPortProbe(port)
