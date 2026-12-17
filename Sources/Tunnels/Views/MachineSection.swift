@@ -25,7 +25,7 @@ struct MachineSection: View {
 
     private var header: some View {
         HStack(spacing: 6) {
-            Text(alias).font(.system(size: 13, weight: .bold)).lineLimit(1)
+            Text(alias).font(.system(size: 13, weight: .semibold)).foregroundStyle(.secondary).lineLimit(1)
             if isAuto {
                 Image(systemName: "square.3.layers.3d")
                     .font(.system(size: 11, weight: .medium))

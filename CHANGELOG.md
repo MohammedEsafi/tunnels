@@ -6,6 +6,12 @@ date. Versions follow [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- The menu opens from the left edge of its menu bar icon, as the system's
+  menus do, instead of centred under it.
+- Machine names are grey section headers, and the menu's shadow is fainter,
+  to match the system's menu bar panels.
+
 ## [0.2.0] — 2026-12-17
 
 ### Added
