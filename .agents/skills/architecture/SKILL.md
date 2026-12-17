@@ -12,7 +12,7 @@ conflicts with a rule here, raise the conflict before implementing.
 
 | Topic | Decision | Do not |
 |---|---|---|
-| UI | AppKit `NSStatusItem` with a borderless `NSPanel`, `NSVisualEffectView` and SwiftUI content; `LSUIElement = true` | switch to `MenuBarExtra`: it renders an opaque window |
+| UI | AppKit `NSStatusItem` with a borderless `NSPanel` and SwiftUI content; the background is `NSGlassEffectView` with its own shadow window on macOS 26, `NSVisualEffectView` with the system shadow before; `LSUIElement = true` | switch to `MenuBarExtra`: it renders an opaque window |
 | Target | macOS 14 or newer | raise it without a changelog reason |
 | SSH | `/usr/bin/ssh` only; one ControlMaster per machine; forwards via `-O forward` / `-O cancel` | add an ssh library or reconnect per forward |
 | Machines | Host aliases from `~/.ssh/config` (with `Include`) and Tailscale peers; only aliases and ports are stored | store hostnames, users or keys |
