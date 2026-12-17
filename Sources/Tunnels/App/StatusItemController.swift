@@ -109,7 +109,7 @@ final class StatusItemController {
         }
         guard mouseUpMonitor == nil else { return }
         mouseUpMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseUp, .rightMouseUp]) { [weak self] event in
-            DispatchQueue.main.async { self?.highlightIfOpen() }
+            Task { @MainActor in self?.highlightIfOpen() }
             return event
         }
     }
