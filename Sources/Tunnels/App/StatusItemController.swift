@@ -25,7 +25,6 @@ final class StatusItemController {
         observe()
     }
 
-    /// Re-render the icon whenever the counts change.
     private func observe() {
         withObservationTracking {
             render()
@@ -100,11 +99,9 @@ final class StatusItemController {
         keepHighlighted()
     }
 
-    /// The button drops its highlight when the click that opened the panel is
-    /// released, which leaves the icon looking idle under an open menu. Put it
-    /// back once that click is over: the default-mode block waits out the
-    /// button's own mouse tracking, and the monitor covers a release that
-    /// arrives as an ordinary event.
+    /// The button drops its highlight when the opening click is released.
+    /// The default-mode block puts it back after the button's own mouse
+    /// tracking; the monitor covers a release that arrives as an ordinary event.
     private func keepHighlighted() {
         statusItem.button?.highlight(true)
         RunLoop.main.perform(inModes: [.default]) { [weak self] in
