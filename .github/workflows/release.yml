@@ -10,6 +10,10 @@ permissions:
 jobs:
   release:
     runs-on: macos-26
+    env:
+      # A token that may write to MohammedEsafi/homebrew-tap. Optional: the
+      # tap also checks for a new release on its own once a day.
+      TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,3 +49,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" "Tunnels-${GITHUB_REF_NAME}.zip" --title "Tunnels $GITHUB_REF_NAME" --notes-file notes.md
+
+      - name: Tell the Homebrew tap
+        # The tap's own workflow reads the new release and bumps the cask.
+        if: env.TAP_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ env.TAP_TOKEN }}
+        run: gh api --method POST repos/MohammedEsafi/homebrew-tap/dispatches -f event_type=tunnels-release

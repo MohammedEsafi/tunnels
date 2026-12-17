@@ -6,6 +6,10 @@ date. Versions follow [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Install with Homebrew: `brew install --cask mohammedesafi/tap/tunnels`.
+  The cask follows each release on its own.
+
 ### Changed
 - On macOS 26 the menu uses the system's glass background and a shadow that
   follows its shape, so it matches the other menu bar panels instead of
