@@ -23,8 +23,12 @@ that you did.
   batch mode, so a key that still needs a passphrase shows as "No usable key
   in the agent". `ssh-add --apple-use-keychain ~/.ssh/<key>` keeps it loaded
   across reboots.
-- Download `Tunnels.app` from the repository's Releases page, move it to
-  `/Applications`, and open it the first time with right-click › Open or
+- With Homebrew: `brew install --cask mohammedesafi/tap/tunnels`, which
+  needs no quarantine step. `brew upgrade --cask tunnels` updates it and
+  quits the running app, so its forwards close until it is opened again.
+- Without Homebrew: download `Tunnels.app` from the repository's Releases
+  page, move it to `/Applications`, and open it the first time with
+  right-click › Open or
   `xattr -dr com.apple.quarantine /Applications/Tunnels.app`. The build is
   signed ad hoc, not notarised.
 - Keep the app in one place: "Open at login" and the notification permission
@@ -160,7 +164,9 @@ those, `[table]`, `[[array of tables]]`, `#` comments. Problems in the file,
 and a write that failed, show at the top of the menu with an Open button.
 
 Uninstall: quit, delete the app and the paths above, and remove Tunnels from
-System Settings › General › Login Items if it was enabled.
+System Settings › General › Login Items if it was enabled. Installed with
+Homebrew: `brew uninstall --cask --zap tunnels` quits it and deletes the app
+and those paths; the login item is still removed by hand.
 
 ## Security facts to state when asked
 

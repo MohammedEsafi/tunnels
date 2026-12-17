@@ -18,7 +18,7 @@ conflicts with a rule here, raise the conflict before implementing.
 | Machines | Host aliases from `~/.ssh/config` (with `Include`) and Tailscale peers; only aliases and ports are stored | store hostnames, users or keys |
 | Auth | Keys in the agent; `BatchMode=yes` so a missing key fails fast as a state | add passphrase or password prompts |
 | Favourites | TOML at `$XDG_CONFIG_HOME/tunnels/favourites.toml` (default `~/.config/tunnels/`), parsed by the in-house `MiniTOML` subset; edits preserve every other line; watched | add a TOML dependency or rewrite the file wholesale |
-| Build | A Swift package; `scripts/bundle.sh` assembles and signs `Tunnels.app` | add XcodeGen, Homebrew or an Xcode project |
+| Build | A Swift package; `scripts/bundle.sh` assembles and signs `Tunnels.app` | add XcodeGen, Homebrew or an Xcode project to the build (the Homebrew cask only distributes the released zip) |
 | Signing | Ad hoc, hardened runtime; Developer ID and notarisation later, same script | |
 | Binding | Listeners bind `127.0.0.1` | ever bind `0.0.0.0` |
 | Outside forwards | Detected and stoppable, never adopted | |
