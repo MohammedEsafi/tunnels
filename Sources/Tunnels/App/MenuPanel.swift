@@ -1,15 +1,13 @@
 import AppKit
 import SwiftUI
 
-/// A Control Center style panel: borderless, the system's menu background,
-/// rounded corners, shadow, closes on click outside or Escape. It can become
+/// The menu's window. It closes on a click outside or Escape, and can become
 /// key without activating the app, so the text field works.
 @MainActor
 final class MenuPanel: NSPanel, NSWindowDelegate {
     static let width: CGFloat = 300
     static let cornerRadius: CGFloat = 13
     static let gapBelowMenuBar: CGFloat = 5
-    /// How far the shadow's own window reaches past the panel on every side.
     static let shadowMargin: CGFloat = 32
 
     private let hostingView: NSHostingView<AnyView>
@@ -19,7 +17,6 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
     /// Room between the anchor and the bottom of the screen's visible area.
     private var heightBudget: CGFloat = .infinity
     private let onClose: () -> Void
-    /// The shadow on macOS 26, where the system's does not fit the glass.
     private var shadowWindow: NSWindow?
 
     init<Content: View>(rootView: Content, onClose: @escaping () -> Void) {
@@ -52,9 +49,8 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
             glass.cornerRadius = MenuPanel.cornerRadius
             glass.contentView = hostingView
             contentView = glass
-            // The system shadow does not follow the glass: it outlines the
-            // window with tighter corners, a second edge beside the glass's
-            // own rim. Draw the shadow ourselves instead.
+            // The system shadow outlines the window with tighter corners than
+            // the glass, a second edge beside its rim, so we draw our own.
             hasShadow = false
             shadowWindow = MenuPanel.makeShadowWindow()
         } else {
@@ -67,7 +63,6 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
         }
     }
 
-    /// Before macOS 26: the popover material, clipped to the rounded shape.
     private static func vibrantBackground(holding content: NSView) -> NSView {
         let effect = NSVisualEffectView()
         effect.material = .popover
@@ -89,8 +84,7 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
         return effect
     }
 
-    /// A clear window under the panel that only draws the shadow. Clicks go
-    /// through it, so one beside the menu still reaches what is there.
+    /// Clicks pass through it, so one beside the menu reaches what is there.
     private static func makeShadowWindow() -> NSWindow {
         let window = NSWindow(contentRect: .zero, styleMask: [.borderless], backing: .buffered, defer: false)
         window.isOpaque = false
@@ -129,7 +123,6 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
         if let shadowWindow {
             placeShadow()
             shadowWindow.alphaValue = 0
-            // A child window stays just below the panel and leaves with it.
             addChildWindow(shadowWindow, ordered: .below)
         }
         NSAnimationContext.runAnimationGroup { context in
@@ -158,8 +151,7 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
         if frame != self.frame { setFrame(frame, display: true) }
     }
 
-    /// The panel also resizes on its own, following its content's layout,
-    /// so the shadow follows the window rather than `resize(to:)`.
+    /// The panel also resizes itself to fit its content, outside `resize(to:)`.
     func windowDidResize(_ notification: Notification) {
         placeShadow()
     }
@@ -202,9 +194,8 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
     }
 }
 
-/// The menu's drop shadow, drawn around a rounded rectangle inset from the
-/// view's edges and cut out underneath it, so nothing darkens the glass.
-/// It fills its own window, which sits under the panel.
+/// A shadow around a rounded rectangle inset from the view's edges, cut out
+/// underneath it so nothing darkens the glass.
 final class PanelShadowView: NSView {
     private let inset: CGFloat
     private let cornerRadius: CGFloat
