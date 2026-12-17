@@ -6,6 +6,8 @@ date. Versions follow [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-17
+
 ### Added
 - Install with Homebrew: `brew install --cask mohammedesafi/tap/tunnels`.
   The cask follows each release on its own.
