@@ -6,6 +6,14 @@ date. Versions follow [semantic versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- On macOS 26 the menu uses the system's glass background and a shadow that
+  follows its shape, so it matches the other menu bar panels instead of
+  taking on the wallpaper's colour.
+
+### Fixed
+- The menu bar icon stays highlighted while the menu is open.
+
 ## [0.1.2] — 2026-10-12
 
 ### Changed

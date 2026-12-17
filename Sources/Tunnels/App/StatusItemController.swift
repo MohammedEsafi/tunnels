@@ -9,6 +9,7 @@ final class StatusItemController {
     private let model: AppModel
     private let statusItem: NSStatusItem
     private(set) var panel: MenuPanel?
+    private var mouseUpMonitor: Any?
 
     init(model: AppModel) {
         self.model = model
@@ -94,9 +95,30 @@ final class StatusItemController {
             // Header, field, footer and gaps take about 180 points around the list.
             model.maxListHeight = min(620, max(160, buttonRect.minY - visible.minY - 180))
         }
-        button.highlight(true)
         model.popoverVisible = true
         makePanel().show(below: buttonRect)
+        keepHighlighted()
+    }
+
+    /// The button drops its highlight when the click that opened the panel is
+    /// released, which leaves the icon looking idle under an open menu. Put it
+    /// back once that click is over: the default-mode block waits out the
+    /// button's own mouse tracking, and the monitor covers a release that
+    /// arrives as an ordinary event.
+    private func keepHighlighted() {
+        statusItem.button?.highlight(true)
+        RunLoop.main.perform(inModes: [.default]) { [weak self] in
+            MainActor.assumeIsolated { self?.highlightIfOpen() }
+        }
+        guard mouseUpMonitor == nil else { return }
+        mouseUpMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseUp, .rightMouseUp]) { [weak self] event in
+            DispatchQueue.main.async { self?.highlightIfOpen() }
+            return event
+        }
+    }
+
+    private func highlightIfOpen() {
+        if panel?.isVisible == true { statusItem.button?.highlight(true) }
     }
 
     func close() {
@@ -121,6 +143,8 @@ final class StatusItemController {
     /// a click elsewhere, or another app taking focus.
     private func panelDidClose() {
         model.popoverVisible = false
+        if let mouseUpMonitor { NSEvent.removeMonitor(mouseUpMonitor) }
+        mouseUpMonitor = nil
         statusItem.button?.highlight(false)
     }
 }

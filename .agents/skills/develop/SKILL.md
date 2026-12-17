@@ -66,7 +66,7 @@ box-a$"` to kill one master; a local `python3 -m http.server 8081 --bind
 
 With `TUNNELS_SNAPSHOT=1` the app opens the real panel at the top-left of the
 screen, holds it, then quits without saving state. Capture it with
-`screencapture -R 30,50,340,560 out.png`. Stop the normal copy first
+`screencapture -R 8,28,364,620 out.png`. Stop the normal copy first
 (`pkill -x Tunnels` and wait for it to exit) or set `TUNNELS_SOCKET_DIR`;
 `scripts/run.sh` brings the normal copy back afterwards.
 
