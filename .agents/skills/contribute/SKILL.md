@@ -29,6 +29,12 @@ a framework or a layer needs a discussion first.
 8. **Commit** in the format below, one logical change per commit.
 9. **Push and open a pull request**. The template asks for what changed and
    why and the checklist above. CI must be green before review.
+10. **Release it** once the owner has merged the pull request, or told you
+    to merge it: if the change added lines under Unreleased, cut a release
+    as the `release` skill says, without waiting to be asked. The owner
+    expects every user-visible change to reach the Releases page and
+    Homebrew on its own. A change with no changelog line (docs, CI, a
+    refactor) is not released by itself; it goes out with the next one.
 
 ## Commit messages
 
