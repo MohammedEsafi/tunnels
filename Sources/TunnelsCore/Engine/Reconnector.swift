@@ -28,7 +28,6 @@ public final class Reconnector {
         }
     }
 
-    /// Start (or restart) the backoff loop for a machine.
     public func schedule(_ alias: String) {
         if droppedSince[alias] == nil { droppedSince[alias] = Date() }
         loops[alias]?.cancel()

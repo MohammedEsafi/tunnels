@@ -94,7 +94,6 @@ public actor SSHMaster {
         try await control(["-O", "cancel", "-L", spec.sshArgument])
     }
 
-    /// Run a command on the machine over the existing connection.
     public func run(_ command: String) async throws -> String {
         let result = try await runner.run(
             options.sshPath, arguments: ["-S", socketPath] + options.configArguments + ["-o", "BatchMode=yes", alias, "--", command],
@@ -115,7 +114,6 @@ public actor SSHMaster {
         return result.succeeded
     }
 
-    /// Ask the master to exit, then make sure it is gone.
     public func stop() async {
         _ = try? await runner.run(
             options.sshPath, arguments: ["-S", socketPath] + options.configArguments + ["-O", "exit", alias], timeout: 5)

@@ -44,7 +44,6 @@ enum DebugSnapshot {
                     case "all": model.enableAllPorts(fields[1])
                     case "closeall": model.closeAll()
                     case "field":
-                        // Show the host:port field with this text typed, suggestions and all.
                         model.quickOpenVisible = true
                         model.quickOpenText = fields.dropFirst().joined(separator: ":")
                     case "escape":

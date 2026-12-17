@@ -1,8 +1,6 @@
 import SwiftUI
 import TunnelsCore
 
-/// One machine: a bold row with its switch, then its forwards and any
-/// started outside the app.
 struct MachineSection: View {
     @Environment(AppModel.self) private var model
     let alias: String

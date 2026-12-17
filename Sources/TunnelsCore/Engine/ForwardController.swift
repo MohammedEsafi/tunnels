@@ -39,9 +39,7 @@ public final class ForwardController {
     /// A pinned forward was moved to another local port because its own was
     /// taken: old spec, new spec. The app rewrites the favourites file.
     public var onForwardMoved: (@MainActor (ForwardSpec, ForwardSpec) -> Void)?
-    /// How often an auto host is scanned.
     public var discoveryInterval: TimeInterval = 5
-    /// Whether a local port is already served by something on this Mac.
     /// Replaceable so tests do not depend on the machine they run on.
     var localPortProbe: (Int) -> Bool = LocalPorts.isTaken
     var discoveryLoops: [String: Task<Void, Never>] = [:]
@@ -100,7 +98,6 @@ public final class ForwardController {
         forwards = next
     }
 
-    /// Add a forward typed in the quick-open field and turn it on.
     @discardableResult
     public func addAdHoc(_ spec: ForwardSpec, name: String? = nil) async -> Forward.ID {
         if let existing = forwards.first(where: { $0.spec == spec }) {
@@ -164,7 +161,6 @@ public final class ForwardController {
         }
     }
 
-    /// Re-apply every desired forward on a machine, starting the master if needed.
     public func retry(alias: String) async {
         let wanted = forwards(on: alias).filter { $0.desiredOn }
         guard !wanted.isEmpty || autoHosts.contains(alias) else {
@@ -183,7 +179,6 @@ public final class ForwardController {
         }
     }
 
-    /// Turn every machine off: forwards, all-ports watching and the masters.
     public func closeAll() async {
         for alias in machines {
             await setMachine(alias: alias, on: false)
@@ -330,7 +325,6 @@ public final class ForwardController {
             try? await master.cancelForward(forward.spec)
         }
         update(forward.id) { $0.state = .off }
-        // Last forward off: drop the master too.
         if let master = masters[alias], !forwards(on: alias).contains(where: { $0.desiredOn }) {
             await master.stop()
             masters[alias] = nil
@@ -388,7 +382,6 @@ public final class ForwardController {
         }
     }
 
-    /// A machine is wanted while a forward on it is switched on or it is watched.
     func isWanted(_ alias: String) -> Bool {
         autoHosts.contains(alias) || forwards(on: alias).contains { $0.desiredOn }
     }

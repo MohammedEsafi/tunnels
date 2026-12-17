@@ -13,11 +13,9 @@ public struct ProcessResult: Sendable {
 
     public var succeeded: Bool { exitCode == 0 }
 
-    /// Exit code reported when a `run` call hit its timeout.
     public static let timedOutExitCode: Int32 = 124
 }
 
-/// A long-running child process.
 public protocol ProcessHandle: AnyObject, Sendable {
     var isRunning: Bool { get }
     func terminate()
@@ -149,7 +147,6 @@ final class SystemProcessHandle: ProcessHandle, @unchecked Sendable {
     }
 }
 
-/// Thread-safe byte accumulator for pipe readers.
 final class DataBox: @unchecked Sendable {
     private var data = Data()
     private let lock = NSLock()

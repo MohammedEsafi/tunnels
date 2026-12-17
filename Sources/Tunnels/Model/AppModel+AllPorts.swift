@@ -1,7 +1,6 @@
 import AppKit
 import TunnelsCore
 
-/// All-ports mode as the menu drives it: switching it on and off, exclusions, forgetting.
 extension AppModel {
     func isAutoHost(_ alias: String) -> Bool {
         autoHosts.contains { $0.name == alias }
@@ -24,7 +23,6 @@ extension AppModel {
             editFavourites("setMoved") { try Favourites.setMoved([], forHost: alias, in: self.favouritesURL) }
         }
         reloadFavourites()
-        // A real restart: drop what discovery had, forget the moves, scan afresh.
         Task {
             await controller.disableAutoHost(alias)
             controller.forgetMoves(alias)

@@ -56,8 +56,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Close every forward we own before the process goes away, whether the
-    /// quit came from our menu, ⌘Q, or a system shutdown.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         model?.prepareForQuitNow()
         return .terminateNow

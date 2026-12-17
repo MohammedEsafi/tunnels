@@ -1,7 +1,6 @@
 import AppKit
 import TunnelsCore
 
-/// The favourites file: everything typed or discovered that the user keeps.
 extension AppModel {
     func rename(_ favourite: Favourite, to name: String) {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
@@ -116,7 +115,6 @@ extension AppModel {
         }
     }
 
-    /// The × on a row: close it and forget it.
     func removeForward(_ forward: Forward) {
         reconnector.cancel(forward.spec.machine)
         editFavourites("remove") { try Favourites.remove(forward.spec, from: self.favouritesURL) }
