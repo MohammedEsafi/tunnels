@@ -27,8 +27,6 @@ jobs:
         run: ditto -c -k --keepParent build/Tunnels.app "Tunnels-${GITHUB_REF_NAME}.zip"
 
       - name: Release notes from the changelog
-        # The "## [X.Y.Z]" section of CHANGELOG.md, up to the next version
-        # heading. A tag without its section fails here, before publishing.
         run: |
           awk -v v="${GITHUB_REF_NAME#v}" '
             $0 ~ "^## \\[" v "\\]" { on = 1; next }
@@ -47,7 +45,6 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" "Tunnels-${GITHUB_REF_NAME}.zip" --title "Tunnels $GITHUB_REF_NAME" --notes-file notes.md
 
       - name: Tell the Homebrew tap
-        # The release is already out, so nothing here may fail the run.
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
@@ -56,8 +53,6 @@ jobs:
             exit 0
           fi
           tap=repos/MohammedEsafi/homebrew-tap
-          # GitHub pauses the workflows of a repository that has been quiet
-          # for 60 days, and a paused workflow ignores the dispatch too.
           gh api --method PUT "$tap/actions/workflows/update.yml/enable" --silent ||
             echo "::warning::could not enable the tap's workflow"
           gh api --method POST "$tap/dispatches" -f event_type=tunnels-release ||
