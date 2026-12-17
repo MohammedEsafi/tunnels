@@ -37,7 +37,6 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
         level = .popUpMenu
         isOpaque = false
         backgroundColor = .clear
-        hasShadow = true
         hidesOnDeactivate = false
         animationBehavior = .none
         collectionBehavior = [.canJoinAllSpaces, .transient, .fullScreenAuxiliary]
@@ -55,6 +54,7 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
             shadowWindow = MenuPanel.makeShadowWindow()
         } else {
             contentView = MenuPanel.vibrantBackground(holding: hostingView)
+            hasShadow = true
         }
 
         NotificationCenter.default.addObserver(forName: SizeReporter.changed, object: nil, queue: .main) { [weak self] note in
@@ -84,13 +84,14 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
         return effect
     }
 
-    /// Clicks pass through it, so one beside the menu reaches what is there.
     private static func makeShadowWindow() -> NSWindow {
         let window = NSWindow(contentRect: .zero, styleMask: [.borderless], backing: .buffered, defer: false)
         window.isOpaque = false
         window.backgroundColor = .clear
         window.hasShadow = false
+        // A click beside the menu has to reach what is under the shadow.
         window.ignoresMouseEvents = true
+        window.setAccessibilityElement(false)
         window.isReleasedWhenClosed = false
         window.animationBehavior = .none
         window.collectionBehavior = [.canJoinAllSpaces, .transient, .fullScreenAuxiliary]
@@ -196,7 +197,7 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
 
 /// A shadow around a rounded rectangle inset from the view's edges, cut out
 /// underneath it so nothing darkens the glass.
-final class PanelShadowView: NSView {
+private final class PanelShadowView: NSView {
     private let inset: CGFloat
     private let cornerRadius: CGFloat
     private let shadowLayer = CALayer()

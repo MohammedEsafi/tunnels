@@ -7,8 +7,10 @@ description: "Set up, build and run Tunnels locally: the toolchain, the build an
 
 ## Prerequisites
 
-- macOS 14 or newer with the Xcode command line tools. Nothing else: no
-  Homebrew, no Xcode project, no third-party packages.
+- The Xcode 26 command line tools or newer: the panel uses macOS 26 API,
+  so an older SDK does not compile it. The app itself runs on macOS 14 or
+  newer. Nothing else: no Homebrew, no Xcode project, no third-party
+  packages.
 - Docker Desktop only for the lab below.
 
 ## Build and run
