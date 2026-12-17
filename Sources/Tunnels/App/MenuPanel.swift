@@ -108,7 +108,7 @@ final class MenuPanel: NSPanel, NSWindowDelegate {
         let size = hostingView.fittingSize
         let screen = NSScreen.screens.first { $0.frame.contains(NSPoint(x: buttonRect.midX, y: buttonRect.midY)) } ?? NSScreen.main
         let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        var x = buttonRect.midX - size.width / 2
+        var x = buttonRect.minX
         x = min(max(x, visible.minX + 8), visible.maxX - size.width - 8)
         let top = buttonRect.minY - MenuPanel.gapBelowMenuBar
         heightBudget = top - visible.minY - 8
@@ -209,9 +209,9 @@ private final class PanelShadowView: NSView {
         super.init(frame: .zero)
         wantsLayer = true
         shadowLayer.shadowColor = NSColor.black.cgColor
-        shadowLayer.shadowOpacity = 0.3
-        shadowLayer.shadowRadius = 12
-        shadowLayer.shadowOffset = CGSize(width: 0, height: -5)
+        shadowLayer.shadowOpacity = 0.12
+        shadowLayer.shadowRadius = 14
+        shadowLayer.shadowOffset = CGSize(width: 0, height: -4)
         layer?.addSublayer(shadowLayer)
         // The mask is on the parent, so it clips the sublayer's shadow too.
         cutout.fillRule = .evenOdd
