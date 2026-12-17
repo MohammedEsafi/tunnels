@@ -32,7 +32,13 @@ page; not a release).
    attached. The release notes are the `## [X.Y.Z]` section of
    `CHANGELOG.md`, verbatim; the workflow stops before publishing if that
    section is missing, so step 2 is not optional.
-5. Check the Releases page. The bundle's version string is the tag without
+5. The workflow's last step tells the Homebrew tap
+   (`MohammedEsafi/homebrew-tap`), whose own workflow sets the cask's version
+   and checksum from the new release. The step needs the
+   `HOMEBREW_TAP_TOKEN` secret and is skipped without it; the tap also looks
+   for a new release once a day, so the cask catches up either way. Nothing
+   to do by hand.
+6. Check the Releases page. The bundle's version string is the tag without
    the `v`, from `git describe` in `scripts/bundle.sh`.
 
 If a release is wrong, delete the GitHub Release and the tag, fix, and tag
@@ -41,7 +47,9 @@ again; the workflow has no replace mode.
 ## What users get
 
 An ad-hoc signed, hardened-runtime build that Gatekeeper refuses on first
-open: right-click › Open, or `xattr -dr com.apple.quarantine`. Removing that
+open: right-click › Open, or `xattr -dr com.apple.quarantine`. The Homebrew
+cask clears that flag after installing, so `brew install --cask
+mohammedesafi/tap/tunnels` needs no extra step. Removing that
 step needs a Developer ID certificate and notarization, which the workflow
 does not do yet; the signing line in `scripts/bundle.sh` is where the identity
 would go.
