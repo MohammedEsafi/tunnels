@@ -24,31 +24,19 @@ dropped connections.
 
 ## Install
 
-1. Install it, on macOS 14 or newer, with [Homebrew](https://brew.sh):
+On macOS 14 or newer, with [Homebrew](https://brew.sh):
 
-   ```bash
-   brew install --cask mohammedesafi/tap/tunnels && open -a Tunnels
-   ```
+```bash
+brew install --cask mohammedesafi/tap/tunnels
+```
 
-   `brew upgrade --cask tunnels` updates it; that quits the running app and
-   closes its forwards, so open it again afterwards.
+Or download `Tunnels.app` from
+[Releases](https://github.com/MohammedEsafi/tunnels/releases), move it to
+`/Applications`, and clear the quarantine flag once:
 
-   Without Homebrew, download `Tunnels.app` from the
-   [Releases](https://github.com/MohammedEsafi/tunnels/releases) page and
-   move it to `/Applications`. The build is signed ad hoc, so Finder refuses
-   a double-click until the quarantine flag is cleared; open it the first
-   time from a terminal:
-
-   ```bash
-   xattr -dr com.apple.quarantine /Applications/Tunnels.app && open -a Tunnels
-   ```
-2. Turn on "Open at login" in its Settings if you want it there after a
-   restart.
-3. Make sure `ssh <alias>` works in a terminal without a prompt: the alias is
-   in `~/.ssh/config` and the key is loaded, for example with
-   `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`.
-4. Click the icon in the menu bar, press ⌘N, type `alias:5432` and press
-   Return. The row turns blue, and `localhost:5432` is that machine's 5432.
+```bash
+xattr -dr com.apple.quarantine /Applications/Tunnels.app
+```
 
 ## Learn more
 
